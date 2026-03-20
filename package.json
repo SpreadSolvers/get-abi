@@ -1,23 +1,49 @@
 {
-  "name": "get-abi",
-  "version": "1.0.0",
-  "description": "CLI tool to fetch and format smart contract ABI from Etherscan or Blockscout",
-  "type": "module",
-  "bin": {
-    "get-abi": "./dist/index.js"
-  },
-  "scripts": {
-    "build": "tsc",
-    "dev": "tsx src/index.ts",
-    "start": "node dist/index.js"
-  },
-  "dependencies": {
-    "incur": "latest",
-    "viem": "latest"
-  },
-  "devDependencies": {
-    "@types/node": "latest",
-    "tsx": "latest",
-    "typescript": "latest"
-  }
+	"name": "get-abi",
+	"version": "1.0.0",
+	"description": "CLI tool to fetch and format smart contract ABI from Etherscan or Blockscout",
+	"keywords": ["abi", "ethereum", "etherscan", "blockscout", "cli", "blockchain", "smart-contract", "viem"],
+	"license": "MIT",
+	"type": "module",
+	"engines": {
+		"node": ">=18"
+	},
+	"main": "./dist/index.js",
+	"exports": {
+		".": "./dist/index.js"
+	},
+	"files": [
+		"dist",
+		"README.md"
+	],
+	"bin": {
+		"get-abi": "./dist/index.js"
+	},
+	"scripts": {
+		"build": "tsc",
+		"clean": "rm -rf dist",
+		"dev": "tsx src/index.ts",
+		"format": "prettier --write src",
+		"format:check": "prettier --check src",
+		"lint": "eslint src",
+		"lint:fix": "eslint src --fix",
+		"start": "node dist/index.js",
+		"typecheck": "tsc --noEmit",
+		"prepublishOnly": "npm run format:check && npm run lint && npm run typecheck && npm run build"
+	},
+	"dependencies": {
+		"abitype": "^1.0.8",
+		"incur": "latest",
+		"viem": "latest"
+	},
+	"devDependencies": {
+		"@eslint/js": "latest",
+		"@types/node": "latest",
+		"eslint": "latest",
+		"eslint-config-prettier": "latest",
+		"prettier": "latest",
+		"tsx": "latest",
+		"typescript": "latest",
+		"typescript-eslint": "latest"
+	}
 }

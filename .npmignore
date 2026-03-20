@@ -1,0 +1,9 @@
+src/
+*.ts
+!dist/
+tsconfig.json
+eslint.config.js
+.prettierrc
+.prettierignore
+.gitignore
+package-lock.json
