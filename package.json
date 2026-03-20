@@ -2,7 +2,16 @@
 	"name": "get-abi",
 	"version": "1.0.0",
 	"description": "CLI tool to fetch and format smart contract ABI from Etherscan or Blockscout",
-	"keywords": ["abi", "ethereum", "etherscan", "blockscout", "cli", "blockchain", "smart-contract", "viem"],
+	"keywords": [
+		"abi",
+		"ethereum",
+		"etherscan",
+		"blockscout",
+		"cli",
+		"blockchain",
+		"smart-contract",
+		"viem"
+	],
 	"license": "MIT",
 	"type": "module",
 	"engines": {
