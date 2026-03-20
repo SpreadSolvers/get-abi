@@ -10,7 +10,6 @@ type AnyCli = ReturnType<typeof Cli.create>
 export function registerGetCommand(cli: AnyCli): void {
 	cli.command("get", {
 		description: "Fetch and format ABI for a verified contract",
-		format: "yaml",
 		env: z.object({
 			ETHERSCAN_API_KEY: z.string().optional().describe("Etherscan API key"),
 		}),
@@ -25,10 +24,7 @@ export function registerGetCommand(cli: AnyCli): void {
 				.describe(
 					"Blockscout instance base URL — uses Blockscout instead of Etherscan (e.g. https://eth.blockscout.com)",
 				),
-			rawAbi: z
-				.boolean()
-				.optional()
-				.describe("Output traditional JSON ABI format instead of human-readable"),
+			rawAbi: z.boolean().optional().describe("Output only traditional JSON ABI format"),
 		}),
 		output: z.object({
 			abi: z.array(z.record(z.string(), z.any())).describe("ABI entries"),
@@ -51,6 +47,7 @@ export function registerGetCommand(cli: AnyCli): void {
 				description: "WETH on Ethereum via Blockscout",
 			},
 		],
+		hint: "Tip: combine --raw-abi with --json for clean JSON ABI output",
 		async run(c) {
 			const { chainId, address } = c.args
 			const { blockscoutUrl, rawAbi } = c.options
